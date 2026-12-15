@@ -260,10 +260,25 @@ if (!reduce) {
     gsap.from(el, { opacity: 0, x: i % 2 ? 60 : -60, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%" } });
   });
 
+  // The chip rows speed up while you scroll, then settle back.
+  const rows = [...document.querySelectorAll(".marquee")].flatMap((el) => el.getAnimations());
+  if (rows.length) {
+    let boost = 1;
+    ScrollTrigger.create({ trigger: ".plate", start: "top bottom", end: "bottom top",
+      onUpdate: (st) => { boost = Math.max(boost, 1 + Math.min(Math.abs(st.getVelocity()) / 400, 6)); } });
+    gsap.ticker.add(() => { boost += (1 - boost) * 0.06; rows.forEach((a) => { a.playbackRate = boost; }); });
+  }
+
+  // Chatbot vs Lunga, one row at a time.
+  gsap.utils.toArray(".vs-row:not(.vs-head)").forEach((el) => {
+    gsap.from(el.children[0], { opacity: 0, x: -30, duration: 0.8, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+    gsap.from(el.children[1], { opacity: 0, x: 40, duration: 1, delay: 0.12, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+  });
+
   // The menu turns dark over the light sections.
   const nav = document.querySelector(".nav");
   ScrollTrigger.create({ start: 40, end: "max", toggleClass: { targets: nav, className: "scrolled" } });
-  gsap.utils.toArray(".manifesto, .features, .register").forEach((el) => {
+  gsap.utils.toArray(".manifesto, .plate, .features, .register").forEach((el) => {
     ScrollTrigger.create({ trigger: el, start: "top 40px", end: "bottom 40px", toggleClass: { targets: nav, className: "light" } });
   });
 

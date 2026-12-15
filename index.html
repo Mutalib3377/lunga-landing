@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lunga Agent: your day, handled</title>
-<meta name="description" content="Lunga Agent is your personal AI agent. It runs your inbox and diary, takes your meeting notes and keeps every promise. Nothing goes out until you approve it.">
+<meta name="description" content="Lunga Agent is a personal AI assistant that works all day in the background: your inbox, diary, meetings, promises, bills, trips and more. It remembers everything and only asks you for a yes.">
 <meta name="theme-color" content="#06261a">
 <meta property="og:title" content="Lunga Agent: your day, handled">
-<meta property="og:description" content="Your personal AI agent for email, meetings and everything in between. Register your interest.">
+<meta property="og:description" content="Not another chatbot. A personal assistant that works all day for you. Register your interest.">
 <meta property="og:image" content="https://www.lungaagent.com/og.png">
 <meta property="og:url" content="https://www.lungaagent.com/">
 <meta property="og:type" content="website">
@@ -95,11 +95,11 @@
   @media (min-width: 900px) {
     .feat-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 64px; }
     .feat-item { position: relative; padding: 8px 0 8px 36px; }
-    .feat-item h3 { color: rgba(15,42,28,.16); transition: color .5s; font-size: clamp(2rem, 3.6vw, 3.5rem); }
+    .feat-item h3 { color: rgba(15,42,28,.16); transition: color .5s; font-size: clamp(1.75rem, min(3vw, 5.2vh), 3rem); white-space: nowrap; }
     .feat-item p { max-height: 0; opacity: 0; overflow: hidden; margin: 0; transition: max-height .6s ease, opacity .5s, margin .5s; }
     .feat-item::before { content: ""; position: absolute; left: 0; top: 30px; width: 14px; height: 14px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(35,133,79,.25); transform: scale(0); transition: transform .5s cubic-bezier(.2,.8,.2,1.2); }
     .feat-item.on h3 { color: var(--ink); }
-    .feat-item.on p { max-height: 4em; opacity: 1; margin: 8px 0 14px; }
+    .feat-item.on p { max-height: 5em; opacity: 1; margin: 8px 0 14px; }
     .feat-item.on::before { transform: scale(1); }
     .feat-item .inline-shot { display: none; }
     .feat-shots { display: block; position: relative; aspect-ratio: 4 / 3; }
@@ -111,6 +111,40 @@
     .reduced .feat-item h3 { color: var(--ink); }
     .reduced .feat-item p { max-height: none; opacity: 1; margin: 8px 0 14px; }
   }
+
+
+  /* Everything on your plate: two rows that never end */
+  .plate { background: var(--paper); color: var(--ink); padding: 0 0 clamp(72px, 10vw, 120px); overflow: hidden; }
+  .plate h2 { margin: 0 0 clamp(36px, 5vw, 56px); font-size: clamp(2.5rem, 6.4vw, 5.75rem); line-height: .98; letter-spacing: -0.045em; font-weight: 650; }
+  .plate h2 span { color: var(--leaf); }
+  .marquees { display: grid; gap: 14px; }
+  .marquee { display: flex; width: max-content; }
+  .track { list-style: none; margin: 0; padding: 0 14px 0 0; display: flex; gap: 14px; }
+  .track li { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; padding: 16px 26px; border-radius: 999px; font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -0.01em; background: #fff; border: 1px solid var(--line); }
+  .track li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); }
+  .m2 .track li { background: var(--forest); color: #fff; border-color: transparent; }
+  .m2 .track li::before { background: var(--mint); }
+  @media (prefers-reduced-motion: no-preference) {
+    .m1 { animation: slide 60s linear infinite; }
+    .m2 { animation: slide 70s linear infinite reverse; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+  }
+  .reduced .marquee { width: auto; flex-wrap: wrap; padding: 0 var(--pad); }
+  .reduced .marquee .track[aria-hidden] { display: none; }
+  .reduced .track { flex-wrap: wrap; }
+
+  /* Not another chatbot */
+  .vs { background: var(--night); padding: clamp(96px, 14vw, 170px) 0; overflow: hidden; }
+  .vs h2 { margin: 0; font-size: clamp(3rem, 8vw, 7rem); line-height: .95; letter-spacing: -0.05em; font-weight: 650; }
+  .vs .lede { margin: 18px 0 clamp(40px, 6vw, 72px); font-size: clamp(1.125rem, 1.8vw, 1.375rem); color: rgba(255,255,255,.72); }
+  .vs-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px; align-items: baseline; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.12); }
+  .vs-row span { color: rgba(255,255,255,.42); font-size: clamp(1rem, 1.6vw, 1.25rem); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.25); }
+  .vs-row b { position: relative; padding-left: 26px; font-weight: 600; font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; }
+  .vs-row b::before { content: ""; position: absolute; left: 0; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(159,240,189,.16); }
+  .vs-head { border-top: 0; padding-bottom: 10px; }
+  .vs-head span { text-decoration: none; font-size: .9375rem; font-weight: 600; color: rgba(255,255,255,.5); }
+  .vs-head span + span { color: var(--mint); }
+  @media (max-width: 640px) { .vs-row { grid-template-columns: 1fr; gap: 6px; } .vs-head { display: none; } }
 
   /* Who */
   .who { background: var(--forest); padding: clamp(96px, 14vw, 180px) 0; overflow: hidden; border-radius: 0 0 40px 40px; }
@@ -164,7 +198,7 @@
   <section class="hero">
     <div class="wrap">
       <h1>Your day,<br><span class="soft">handled.</span></h1>
-      <p class="sub">Your personal AI agent for email, meetings and everything in between.</p>
+      <p class="sub">The personal AI assistant that runs your inbox, diary, meetings, money and plans. All day, in the background.</p>
       <div class="actions">
         <a class="btn btn-mint magnet" href="#register">Register interest</a>
         <a class="scroll-cue" href="#how">See how</a>
@@ -174,7 +208,17 @@
 
   <section class="manifesto">
     <div class="wrap">
-      <p>Lunga reads your email, runs your diary, takes your minutes and remembers every promise. You just decide.</p>
+      <p>Most AI waits to be asked. Lunga is already working on your day, in the background. You just say yes.</p>
+    </div>
+  </section>
+
+  <section class="plate">
+    <div class="wrap">
+      <h2 data-rise>One assistant.<br><span>Everything on your plate.</span></h2>
+    </div>
+    <div class="marquees" aria-label="What Lunga takes care of">
+      <div class="marquee m1"><ul class="track"><li>Morning brief</li><li>Email</li><li>Replies in your voice</li><li>Calendar</li><li>Meeting booking</li><li>Meeting notes</li><li>Action items</li><li>Follow-ups</li><li>Promises</li><li>Reminders</li><li>Bills</li><li>Renewals</li></ul><ul class="track" aria-hidden="true"><li>Morning brief</li><li>Email</li><li>Replies in your voice</li><li>Calendar</li><li>Meeting booking</li><li>Meeting notes</li><li>Action items</li><li>Follow-ups</li><li>Promises</li><li>Reminders</li><li>Bills</li><li>Renewals</li></ul></div>
+      <div class="marquee m2"><ul class="track"><li>Free trials</li><li>Trips</li><li>Flights and hotels</li><li>Deliveries</li><li>Birthdays</li><li>Anniversaries</li><li>Keeping in touch</li><li>Receipts</li><li>Business cards</li><li>Daily habits</li><li>Voice notes</li><li>Weekly review</li><li>Search everything</li></ul><ul class="track" aria-hidden="true"><li>Free trials</li><li>Trips</li><li>Flights and hotels</li><li>Deliveries</li><li>Birthdays</li><li>Anniversaries</li><li>Keeping in touch</li><li>Receipts</li><li>Business cards</li><li>Daily habits</li><li>Voice notes</li><li>Weekly review</li><li>Search everything</li></ul></div>
     </div>
   </section>
 
@@ -182,21 +226,40 @@
     <div class="feat-stage">
       <div class="wrap feat-grid">
         <ul class="feat-list">
-          <li class="feat-item on"><h3>Inbox sorted.</h3><p>Urgent first. Every reply drafted in your voice.</p><div class="inline-shot"><img src="img/approval.webp" alt="A reply drafted by Lunga, waiting for approval" width="1200" height="654" loading="lazy"></div></li>
-          <li class="feat-item"><h3>Meetings booked.</h3><p>No back-and-forth. Lunga finds the time.</p><div class="inline-shot"><img src="img/arrange.webp" alt="Meetings being arranged by email" width="1200" height="800" loading="lazy"></div></li>
-          <li class="feat-item"><h3>Minutes taken.</h3><p>Decisions and actions, the moment it ends.</p><div class="inline-shot"><img src="img/meeting.webp" alt="Meeting notes: summary and who's doing what" width="1200" height="740" loading="lazy"></div></li>
-          <li class="feat-item"><h3>Promises kept.</h3><p>Yours and theirs, chased before they slip.</p><div class="inline-shot"><img src="img/promises.webp" alt="Promises with due dates" width="1200" height="580" loading="lazy"></div></li>
-          <li class="feat-item"><h3>Nothing forgotten.</h3><p>Bills, trips and birthdays, on time.</p><div class="inline-shot"><img src="img/bills.webp" alt="Bills and renewals coming up" width="1200" height="517" loading="lazy"></div></li>
+          <li class="feat-item on"><h3>Briefs you every morning.</h3><p>What matters today, ready before your first coffee.</p><div class="inline-shot"><img src="img/brief.webp" alt="Lunga's morning brief: the three things that matter today" width="632" height="930" loading="lazy"></div></li>
+          <li class="feat-item"><h3>Runs your inbox.</h3><p>Flags what’s urgent and drafts every reply in your voice.</p><div class="inline-shot"><img src="img/approval.webp" alt="A reply drafted by Lunga, waiting for approval" width="1200" height="654" loading="lazy"></div></li>
+          <li class="feat-item"><h3>Books your meetings.</h3><p>Finds a time that works for everyone and sends the invite.</p><div class="inline-shot"><img src="img/arrange.webp" alt="Meetings being arranged by email" width="1200" height="800" loading="lazy"></div></li>
+          <li class="feat-item"><h3>Takes your minutes.</h3><p>Joins the call. Decisions and actions, the moment it ends.</p><div class="inline-shot"><img src="img/meeting.webp" alt="Meeting notes: summary and who's doing what" width="1200" height="740" loading="lazy"></div></li>
+          <li class="feat-item"><h3>Chases every promise.</h3><p>Yours and theirs, before anything slips.</p><div class="inline-shot"><img src="img/promises.webp" alt="Promises with due dates" width="1200" height="580" loading="lazy"></div></li>
+          <li class="feat-item"><h3>Watches your money.</h3><p>Bills, renewals and free trials, never missed.</p><div class="inline-shot"><img src="img/bills.webp" alt="Bills and renewals coming up" width="1200" height="517" loading="lazy"></div></li>
+          <li class="feat-item"><h3>Plans your trips.</h3><p>Flights, hotels and bookings, gathered in one place.</p><div class="inline-shot"><img src="img/trip.webp" alt="The next trip, with flights and hotel" width="1200" height="448" loading="lazy"></div></li>
         </ul>
         <div class="feat-shots" aria-hidden="true">
-          <div class="feat-shot"><img src="img/approval.webp" alt="" width="1200" height="654"></div>
-          <div class="feat-shot"><img src="img/arrange.webp" alt="" width="1200" height="800"></div>
-          <div class="feat-shot"><img src="img/meeting.webp" alt="" width="1200" height="740"></div>
-          <div class="feat-shot"><img src="img/promises.webp" alt="" width="1200" height="580"></div>
-          <div class="feat-shot"><img src="img/bills.webp" alt="" width="1200" height="517"></div>
+          <div class="feat-shot"><img src="img/brief.webp" alt="" width="632" height="930"></div>
+          <div class="feat-shot"><img src="img/approval.webp" alt="" width="1200" height="654" loading="lazy"></div>
+          <div class="feat-shot"><img src="img/arrange.webp" alt="" width="1200" height="800" loading="lazy"></div>
+          <div class="feat-shot"><img src="img/meeting.webp" alt="" width="1200" height="740" loading="lazy"></div>
+          <div class="feat-shot"><img src="img/promises.webp" alt="" width="1200" height="580" loading="lazy"></div>
+          <div class="feat-shot"><img src="img/bills.webp" alt="" width="1200" height="517" loading="lazy"></div>
+          <div class="feat-shot"><img src="img/trip.webp" alt="" width="1200" height="448" loading="lazy"></div>
         </div>
       </div>
       <div class="feat-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <section class="vs">
+    <div class="wrap">
+      <h2 data-rise>Not another chatbot.</h2>
+      <p class="lede">A chat app answers questions. Lunga does the work.</p>
+      <div class="vs-table" role="table" aria-label="A chatbot compared with Lunga">
+        <div class="vs-row vs-head" role="row"><span role="columnheader">A chatbot</span><span role="columnheader">Lunga</span></div>
+        <div class="vs-row" role="row"><span role="cell">Waits for you to ask</span><b role="cell">Works all day in the background</b></div>
+        <div class="vs-row" role="row"><span role="cell">Forgets when you close it</span><b role="cell">Remembers every email, meeting and promise</b></div>
+        <div class="vs-row" role="row"><span role="cell">Tells you what to do</span><b role="cell">Drafts, books, reminds and chases for you</b></div>
+        <div class="vs-row" role="row"><span role="cell">Lives in a chat window</span><b role="cell">Lives in your inbox, calendar and meetings</b></div>
+        <div class="vs-row" role="row"><span role="cell">You do the work</span><b role="cell">You just say yes</b></div>
+      </div>
     </div>
   </section>
 
