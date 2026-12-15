@@ -141,6 +141,7 @@
   .fine { margin: 0; font-size: .875rem; color: var(--muted); }
   .hp { position: absolute; left: -9999px; }
   .form-error { margin: 0; color: #9b2c1f; font-weight: 500; }
+  .done { background: #fff; color: var(--ink); border-radius: 28px; padding: clamp(22px, 4vw, 40px); }
   .done h3 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.03em; }
   .done p { margin: 0; color: var(--muted); }
   .done img { width: 56px; height: 56px; margin-bottom: 18px; }
@@ -253,44 +254,7 @@
   </div>
 </footer>
 
-<script>
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduced");
-
-  // Where people came from, e.g. ?src=event on the QR code.
-  const src = new URLSearchParams(location.search).get("src");
-  if (src) document.getElementById("source").value = src.slice(0, 60);
-
-  const form = document.getElementById("interest-form");
-  const err = document.getElementById("form-error");
-  const btn = document.getElementById("submit");
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    err.hidden = true;
-    const name = form.name.value.trim(), email = form.email.value.trim();
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      err.textContent = !name ? "Add your name so we know who you are." : "Check your email address: it doesn’t look complete.";
-      err.hidden = false;
-      (!name ? form.name : form.email).focus();
-      return;
-    }
-    btn.disabled = true;
-    btn.textContent = "Registering…";
-    try {
-      const res = await fetch("/api/interest", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
-      if (!res.ok) throw new Error(String(res.status));
-      const safe = (t) => t.replace(/[<>&"]/g, "");
-      document.getElementById("form-box").innerHTML =
-        '<div class="done" role="status" tabindex="-1" id="done" style="background:#fff;color:var(--ink);border-radius:28px;padding:clamp(22px,4vw,40px)"><img src="logo.svg" alt="">' +
-        '<h3>You’re on the list.</h3><p>Thanks, ' + safe(name.split(" ")[0]) + '. We’ll email ' + safe(email) + ' when your place is ready.</p></div>';
-      document.getElementById("done").focus();
-    } catch {
-      err.textContent = "That didn’t go through. Check your connection and press Register again.";
-      err.hidden = false;
-      btn.disabled = false;
-      btn.textContent = "Register my interest";
-    }
-  });
-</script>
+<script src="js/form.js" defer></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
